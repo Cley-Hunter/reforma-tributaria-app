@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="description" content="Simulador educacional da reforma tributária: CBS, IBS, Imposto Seletivo, NF-e, CT-e, arrecadação e split payment.">
+<title>Reforma Tributária — Simulador Didático</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#14231d;--muted:#5d6f67;--brand:#0b6b4f;--brand2:#0b3d2e;--accent:#f2c94c;--line:#dce6e0;--soft:#eaf4ef;--warn:#fff4d6;--bad:#b42318;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:28px 18px 22px}
+.wrap{max-width:1180px;margin:auto}.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bfe8d8;font-size:.78rem}
+h1{margin:.25rem 0;font-size:clamp(2rem,6vw,4rem);line-height:1.02}header p{max-width:780px;color:#e5f4ee;font-size:1.05rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.badge{border:1px solid #ffffff55;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.85rem;background:#ffffff18}
+nav{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px}
+nav a{display:inline-block;color:var(--brand2);text-decoration:none;font-weight:800;padding:9px 12px;border-radius:999px}nav a:hover{background:var(--soft)}
+main{padding:20px 14px 48px}section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 auto 18px;max-width:1180px;box-shadow:0 8px 28px #1235240d}
+h2{margin:0 0 6px;font-size:1.55rem}h3{margin:18px 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.col4{grid-column:span 4}.col6{grid-column:span 6}.col8{grid-column:span 8}.col12{grid-column:span 12}
+label{display:block;font-weight:750;margin:10px 0 5px}input,select,textarea{width:100%;min-width:0;padding:12px;border:1px solid #b9c9c0;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--brand);color:#fff;font-weight:850;cursor:pointer}button.secondary{background:var(--soft);color:var(--brand2)}button:active{transform:translateY(1px)}
+.result{background:var(--soft);border:1px solid #c9e4d7;border-radius:16px;padding:16px}.result strong{font-size:1.35rem}.rows{display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed #cbdad2;padding:7px 0}.row:last-child{border:0}
+.seal{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:var(--warn);color:#6b4e00}.seal.ok{background:#dff5e9;color:#075c3d}.seal.sim{background:#e8e9ff;color:#343a8a}
+.note{background:var(--warn);border-left:5px solid var(--accent);padding:13px 15px;border-radius:12px}.danger{color:var(--bad)}
+table{width:100%;border-collapse:collapse;overflow:hidden}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft)}
+pre{white-space:pre-wrap;word-break:break-word;background:#10231c;color:#dff5e9;padding:16px;border-radius:14px;overflow:auto}
+details{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0;background:#fff}summary{font-weight:850;cursor:pointer}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:var(--soft);border-radius:16px;padding:15px}.step b{font-size:1.3rem;color:var(--brand2)}
+footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{color:var(--brand);font-weight:700}
+@media(max-width:760px){.col4,.col6,.col8{grid-column:span 12}.timeline{grid-template-columns:1fr}section{padding:16px}nav{padding:8px}.row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">CBS • IBS • Imposto Seletivo</div>
+<h1>Reforma Tributária<br>sem juridiquês</h1>
+<p>Calcule, simule NF-e e CT-e, entenda a arrecadação e veja como o split payment pode funcionar nos meios de pagamento.</p>
+<div class="badges"><span class="badge">Educacional</span><span class="badge">Fontes oficiais</span><span class="badge">Memória de cálculo</span><span class="badge">Funciona no celular</span></div>
+</div></header>
+<nav aria-label="Módulos">
+<a href="#inicio">Início</a><a href="#calculadora">Calculadora</a><a href="#nfe">NF-e</a><a href="#arrecadacao">Arrecadação</a><a href="#cte">CT-e</a><a href="#pagamentos">Pagamentos</a><a href="#comparador">Comparador</a><a href="#manuais">Manuais</a><a href="#fontes">Fontes</a>
+</nav>
+<main>
+<section id="inicio">
+<h2>O que muda?</h2>
+<p class="muted">O Brasil troca vários tributos sobre consumo por um IVA dual: <b>CBS</b> federal e <b>IBS</b> de estados e municípios. O <b>Imposto Seletivo</b> alcança produtos e serviços nocivos definidos em lei.</p>
+<div class="timeline">
+<div class="step"><b>2026</b><p><span class="seal">Transição</span><br>Ano-teste: CBS 0,9% e IBS 0,1% destacados, com regras de compensação.</p></div>
+<div class="step"><b>2027</b><p><span class="seal">Transição</span><br>CBS plena e fim de PIS/Cofins. Referência oficial citada: CBS 10,4% e IBS 0,1%.</p></div>
+<div class="step"><b>2029–2032</b><p><span class="seal">Transição</span><br>ICMS e ISS diminuem gradualmente enquanto o IBS cresce.</p></div>
+<div class="step"><b>2033</b><p><span class="seal sim">Simulação</span><br>Sistema completo. O teto de referência de 26,5% não é uma alíquota automática de hoje.</p></div>
+</div>
+<p class="note"><b>Aviso:</b> este app é educacional e não substitui contador, legislação, calculadora oficial da Receita ou emissão fiscal. Confira CST, cClassTrib, NCM/NBS e a regra do seu regime antes de precificar ou emitir documento.</p>
+</section>
+
+<section id="calculadora">
+<h2>Calculadora CBS, IBS e IS <span class="seal sim">Simulação</span></h2>
+<p class="muted">Alíquotas editáveis. Redução de 60% significa pagar 40% da alíquota-padrão; alíquota zero significa redução de 100%.</p>
+<div class="grid">
+<div class="col6">
+<label for="calcScenario">Cenário</label>
+<select id="calcScenario"><option value="2026">2026 — ano-teste</option><option value="2027" selected>2027 — CBS plena</option><option value="2033">2033 — simulação editável</option></select>
+<label for="calcRegime">Regime</label>
+<select id="calcRegime"><option>Regime regular</option><option>Simples Nacional</option><option>MEI / nanoempreendedor</option><option>Regime específico</option></select>
+<label for="calcMode">O valor informado é</label>
+<select id="calcMode"><option value="base">Base sem CBS/IBS/IS</option><option value="gross">Total com tributos embutidos</option></select>
+<label for="calcValue">Valor (R$)</label><input id="calcValue" type="number" min="0" step="0.01" value="1000">
+<label for="calcReduction">Redução legal</label>
+<select id="calcReduction"><option value="0">Sem redução</option><option value="30">30%</option><option value="60">60% — saúde, educação e outros itens</option><option value="100">100% — alíquota zero</option></select>
+</div>
+<div class="col6">
+<label for="calcCBS">CBS (%)</label><input id="calcCBS" type="number" min="0" step="0.0001" value="10.4">
+<label for="calcIBSUF">IBS estadual (%)</label><input id="calcIBSUF" type="number" min="0" step="0.0001" value="0.05">
+<label for="calcIBSMun">IBS municipal (%)</label><input id="calcIBSMun" type="number" min="0" step="0.0001" value="0.05">
+<label for="calcIS">Imposto Seletivo (%)</label><input id="calcIS" type="number" min="0" step="0.0001" value="0">
+<label for="calcCredit">Crédito apropriável da compra (R$)</label><input id="calcCredit" type="number" min="0" step="0.01" value="0">
+<p><button id="calcBtn">Calcular</button></p>
+</div>
+<div class="col12 result" id="calcResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="nfe">
+<h2>Simulador NF-e / NFC-e <span class="seal sim">Não emite nota</span></h2>
+<p class="muted">Monte itens, confira bases e gere um XML apenas demonstrativo do grupo de IBS/CBS. CST e cClassTrib precisam vir da tabela oficial aplicável ao produto ou serviço.</p>
+<div class="grid">
+<div class="col4"><label>Documento</label><select id="nfeType"><option>NF-e</option><option>NFC-e</option></select></div>
+<div class="col4"><label>UF destino</label><input id="nfeUF" maxlength="2" value="SP"></div>
+<div class="col4"><label>Município destino</label><input id="nfeCity" value="São Paulo"></div>
+</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Descrição</th><th>NCM/NBS</th><th>CST</th><th>cClassTrib</th><th>Qtd.</th><th>Unitário</th><th>Redução %</th></tr></thead>
+<tbody id="nfeItems"></tbody></table></div>
+<p><button class="secondary" id="addItem">+ Adicionar item</button> <button id="nfeBtn">Simular documento</button></p>
+<div class="result" id="nfeResult"></div>
+<h3>XML demonstrativo</h3><pre id="nfeXml">Clique em “Simular documento”.</pre>
+</section>
+
+<section id="arrecadacao">
+<h2>Arrecadação e apuração</h2>
+<p class="muted">A lógica é débito menos crédito apropriável, menos o que já foi retido no split payment ou recolhido.</p>
+<div class="grid">
+<div class="col6">
+<label>Débitos de CBS/IBS nas vendas (R$)</label><input id="arrDebit" type="number" min="0" step="0.01" value="5000">
+<label>Créditos nas compras (R$)</label><input id="arrCredit" type="number" min="0" step="0.01" value="3200">
+</div>
+<div class="col6">
+<label>Já retido via split payment (R$)</label><input id="arrSplit" type="number" min="0" step="0.01" value="900">
+<label>Outros recolhimentos/compensações (R$)</label><input id="arrOther" type="number" min="0" step="0.01" value="0">
+</div>
+<div class="col12"><button id="arrBtn">Apurar saldo</button></div>
+<div class="col12 result" id="arrResult"></div>
+</div>
+</section>
+
+<section id="cte">
+<h2>Simulador CT-e — frete</h2>
+<div class="grid">
+<div class="col6">
+<label>Valor do frete sem CBS/IBS (R$)</label><input id="cteValue" type="number" min="0" step="0.01" value="2000">
+<label>Origem</label><input id="cteOrigin" value="Campinas/SP">
+<label>Destino</label><input id="cteDest" value="Curitiba/PR">
+</div>
+<div class="col6">
+<label>Regime da transportadora</label><select id="cteRegime"><option>Regime regular</option><option>Simples Nacional</option><option>Transportador autônomo</option></select>
+<label>Redução (%)</label><input id="cteReduction" type="number" min="0" max="100" step="1" value="0">
+<label>Crédito do tomador informado (R$)</label><input id="cteCredit" type="number" min="0" step="0.01" value="0">
+</div>
+<div class="col12"><button id="cteBtn">Simular CT-e</button></div>
+<div class="col12 result" id="cteResult"></div>
+</div>
+</section>
+
+<section id="pagamentos">
+<h2>Meios de pagamento e split payment</h2>
+<p class="muted">No split payment, a instituição de pagamento pode segregar CBS/IBS na liquidação e enviar ao fisco. A implantação é gradual; aqui é simulação.</p>
+<div class="grid">
+<div class="col6">
+<label>Meio de pagamento</label><select id="payMethod"><option>Pix</option><option>Boleto</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option></select>
+<label>Valor pago pelo cliente (R$)</label><input id="payValue" type="number" min="0" step="0.01" value="1105">
+<label>CBS + IBS destacados (R$)</label><input id="payTax" type="number" min="0" step="0.01" value="105">
+</div>
+<div class="col6">
+<label>Procedimento</label><select id="payMode"><option value="standard">Padrão — reter diferença</option><option value="simple">Simplificado — percentual</option></select>
+<label>Já recolhido/compensado (R$)</label><input id="payAlready" type="number" min="0" step="0.01" value="0">
+<label>Percentual simplificado (%)</label><input id="payPercent" type="number" min="0" step="0.01" value="5">
+<label>Parcelas</label><input id="payInstallments" type="number" min="1" max="60" step="1" value="1">
+</div>
+<div class="col12"><button id="payBtn">Simular liquidação</button></div>
+<div class="col12 result" id="payResult"></div>
+</div>
+</section>
+
+<section id="comparador">
+<h2>Comparador antes × depois</h2>
+<p class="muted">Informe sua carga atual real. O app não promete economia universal: o resultado depende de setor, créditos, preço, destino e regime.</p>
+<div class="grid">
+<div class="col6"><label>Base da operação (R$)</label><input id="cmpBase" type="number" min="0" step="0.01" value="1000">
+<label>Tributos atuais sobre a operação (R$)</label><input id="cmpCurrent" type="number" min="0" step="0.01" value="180"></div>
+<div class="col6"><label>CBS + IBS + IS simulados (R$)</label><input id="cmpNew" type="number" min="0" step="0.01" value="105">
+<label>Créditos novos apropriáveis (R$)</label><input id="cmpCredit" type="number" min="0" step="0.01" value="40"></div>
+<div class="col12"><button id="cmpBtn">Comparar</button></div>
+<div class="col12 result" id="cmpResult"></div>
+</div>
+</section>
+
+<section id="manuais">
+<h2>Manuais didáticos</h2>
+<details open><summary>1. IVA dual em uma frase</summary><p>CBS e IBS incidem sobre consumo, com crédito amplo nas compras. Em vez de tributo escondido em cascata, o imposto aparece destacado e a empresa compensa o que pagou na cadeia, respeitadas as exceções legais.</p></details>
+<details><summary>2. Crédito: por que comprar com nota importa</summary><p>Se sua empresa vende e destaca R$ 500 de CBS/IBS, mas comprou insumos com R$ 320 destacados e apropriáveis, o saldo inicial é R$ 180. Sem documento e sem cumprir requisitos, o crédito pode não existir.</p></details>
+<details><summary>3. Tributação no destino</summary><p>A regra geral desloca a arrecadação para onde o bem ou serviço é consumido. Por isso UF e município de destino entram no cálculo do IBS.</p></details>
+<details><summary>4. Cesta básica e reduções</summary><p>Alguns itens têm alíquota zero; saúde, educação e outros têm redução de 60%; há também reduções de 30% e regimes específicos. Não escolha pela descrição: confira anexo, CST, cClassTrib e NCM/NBS.</p></details>
+<details><summary>5. Simples Nacional e MEI</summary><p>Não aplique automaticamente a calculadora do regime regular. Simples e MEI têm tratamento próprio e opções que precisam ser avaliadas com contador, inclusive efeitos sobre crédito do cliente.</p></details>
+<details><summary>6. NF-e e NFC-e</summary><p>Os documentos passam a carregar grupos e campos de IBS/CBS, CST e cClassTrib. Este simulador mostra a lógica e um XML de exemplo; emissão real exige sistema autorizado, certificado e validação oficial.</p></details>
+<details><summary>7. CT-e e transporte</summary><p>No frete, confira tomador, origem, destino, regime da transportadora e crédito de quem contrata. Transporte tem regras e reduções próprias conforme o tipo de operação.</p></details>
+<details><summary>8. Split payment</summary><p>Ao pagar por Pix, boleto, cartão ou outro meio integrado, parte correspondente a CBS/IBS pode ser segregada na liquidação. Isso muda caixa: a empresa recebe líquido e compensa débitos e créditos na apuração.</p></details>
+<details><summary>9. Checklist da empresa</summary><p>Revisar cadastro de produtos/serviços, NCM/NBS, CST/cClassTrib, contratos, preço por fora, ERP, meios de pagamento, créditos, fluxo de caixa e treinamento de vendas/fiscal.</p></details>
+<details><summary>10. Mitos rápidos</summary><p>“26,5% é a alíquota de hoje” — não. “Todo mundo pagará menos” — não necessariamente. “Split payment começa igual para todos” — implantação gradual. “Simples acabou” — não.</p></details>
+</section>
+
+<section id="fontes">
+<h2>Fontes oficiais e versão das regras</h2>
+<p><span class="seal ok">Pesquisa em 20/12/2026</span></p>
+<ul>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm" target="_blank" rel="noopener">Lei Complementar nº 214/2025 — Planalto</a></li>
+<li><a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">Calculadora RTC oficial da Receita Federal — código aberto</a></li>
+<li><a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria" target="_blank" rel="noopener">Receita publica código-fonte aberto</a></li>
+<li><a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/cartilha-da-receita-federal-tira-duvidas-sobre-a-cbs-e-desmonta-boatos-sobre-a-reforma-tributaria" target="_blank" rel="noopener">Cartilha oficial sobre a CBS</a></li>
+<li><a href="https://www.cgibs.gov.br/inicial" target="_blank" rel="noopener">Comitê Gestor do IBS</a></li>
+<li><a href="http://www.nfe.fazenda.gov.br/portal/informe.aspx?ehCTG=false#142" target="_blank" rel="noopener">Portal Nacional da NF-e</a></li>
+<li><a href="https://www.cte.fazenda.gov.br/portal/consulta.aspx/listaConteudo.aspx?tipoConteudo=Y0nErnoZpsg%3D" target="_blank" rel="noopener">Portal do CT-e</a></li>
+</ul>
+<p class="note">Nunca informe certificado digital, senha gov.br ou dados fiscais reais neste simulador.</p>
+</section>
+</main>
+<footer>Projeto educacional de código aberto. Regras e alíquotas podem mudar por lei, resolução ou nota técnica.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,parseFloat(String($(id).value).replace(',','.'))||0);
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function rows(items){return '<div class="rows">'+items.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')+'</div>'}
+const scenarios={'2026':[.9,.05,.05],'2027':[10.4,.05,.05],'2033':[8.8,12.7,5]};
+$('calcScenario').addEventListener('change',e=>{const s=scenarios[e.target.value];$('calcCBS').value=s[0];$('calcIBSUF').value=s[1];$('calcIBSMun').value=s[2];calculate()});
+function taxCalc(base,cbsRate,ibsUFRate,ibsMunRate,isRate,reduction){
+ const f=1-reduction/100, cbs=base*cbsRate*f/100, uf=base*ibsUFRate*f/100, mun=base*ibsMunRate*f/100, is=base*isRate/100;
+ return {base,cbs,uf,mun,ibs:uf+mun,is,total:base+cbs+uf+mun+is,tax:cbs+uf+mun+is};
+}
+function calculate(){
+ const reduction=num('calcReduction'), rates=[num('calcCBS'),num('calcIBSUF'),num('calcIBSMun'),num('calcIS')];
+ const effective=(rates[0]+rates[1]+rates[2])*(1-reduction/100)+rates[3];
+ const input=num('calcValue'), base=$('calcMode').value==='gross'&&effective>0?input/(1+effective/100):input;
+ const r=taxCalc(base,...rates,reduction), credit=num('calcCredit'), balance=r.cbs+r.ibs-credit;
+ $('calcResult').innerHTML=`<strong>Total da operação: ${money(r.total)}</strong>`+rows([
+ ['Base de cálculo',money(r.base)],['CBS efetiva '+pct(rates[0]*(1-reduction/100)),money(r.cbs)],
+ ['IBS estadual efetivo '+pct(rates[1]*(1-reduction/100)),money(r.uf)],
+ ['IBS municipal efetivo '+pct(rates[2]*(1-reduction/100)),money(r.mun)],
+ ['Imposto Seletivo',money(r.is)],['Crédito informado',money(credit)],
+ [balance>=0?'Saldo CBS/IBS após crédito':'Saldo credor CBS/IBS',money(Math.abs(balance))],
+ ['Regime selecionado',esc($('calcRegime').value)]])+
+ `<p class="muted">Memória: base × alíquota-padrão × (1 − redução). IS calculado separadamente. ${$('calcScenario').value==='2026'?'Em 2026, trate como destaque de ano-teste/compensação conforme a regra aplicável.':''}</p>`;
+}
+$('calcBtn').onclick=calculate;
+['calcValue','calcCBS','calcIBSUF','calcIBSMun','calcIS','calcCredit','calcReduction','calcMode','calcRegime'].forEach(id=>$(id).addEventListener('input',calculate));
+
+let itemCount=0;
+function addItem(desc='Produto exemplo',ncm='0000.00.00',qty=1,unit=1000,reduction=0){
+ itemCount++;const tr=document.createElement('tr');tr.innerHTML=`
+ <td><input class="i-desc" value="${esc(desc)}"></td><td><input class="i-ncm" value="${esc(ncm)}"></td>
+ <td><input class="i-cst" value="000"></td><td><input class="i-class" value="000001"></td>
+ <td><input class="i-qty" type="number" min="0" step="0.01" value="${qty}"></td>
+ <td><input class="i-unit" type="number" min="0" step="0.01" value="${unit}"></td>
+ <td><input class="i-red" type="number" min="0" max="100" step="1" value="${reduction}"></td>`;
+ $('nfeItems').appendChild(tr);
+}
+addItem('Mercadoria exemplo','8471.30.12',1,1000,0);addItem('Item com redução de 60%','3004.90.99',2,250,60);
+$('addItem').onclick=()=>addItem('Novo item','0000.00.00',1,100,0);
+function simulateNFe(){
+ let base=0,cbs=0,ibs=0,xmlItems='';
+ document.querySelectorAll('#nfeItems tr').forEach((tr,i)=>{
+  const q=parseFloat(tr.querySelector('.i-qty').value)||0,u=parseFloat(tr.querySelector('.i-unit').value)||0,red=Math.min(100,parseFloat(tr.querySelector('.i-red').value)||0);
+  const b=q*u,r=taxCalc(b,num('calcCBS'),num('calcIBSUF'),num('calcIBSMun'),0,red);base+=b;cbs+=r.cbs;ibs+=r.ibs;
+  xmlItems+=`  <det nItem="${i+1}">\n    <prod><xProd>${esc(tr.querySelector('.i-desc').value)}</xProd><NCM>${esc(tr.querySelector('.i-ncm').value)}</NCM><vProd>${b.toFixed(2)}</vProd></prod>\n    <imposto><IBSCBS><CST>${esc(tr.querySelector('.i-cst').value)}</CST><cClassTrib>${esc(tr.querySelector('.i-class').value)}</cClassTrib><vBC>${b.toFixed(2)}</vBC><vCBS>${r.cbs.toFixed(2)}</vCBS><vIBS>${r.ibs.toFixed(2)}</vIBS></IBSCBS></imposto>\n  </det>\n`;
+ });
+ $('nfeResult').innerHTML=`<strong>${esc($('nfeType').value)} simulada para ${esc($('nfeCity').value)}/${esc($('nfeUF').value.toUpperCase())}</strong>`+rows([
+ ['Base total',money(base)],['CBS total',money(cbs)],['IBS total',money(ibs)],['Total do documento',money(base+cbs+ibs)]]);
+ $('nfeXml').textContent=`<!-- XML demonstrativo: não é documento fiscal -->\n<NFe><infNFe>\n${xmlItems}  <total><ICMSTot><vProd>${base.toFixed(2)}</vProd><vCBS>${cbs.toFixed(2)}</vCBS><vIBS>${ibs.toFixed(2)}</vIBS><vNF>${(base+cbs+ibs).toFixed(2)}</vNF></ICMSTot></total>\n</infNFe></NFe>`;
+}
+$('nfeBtn').onclick=simulateNFe;
+
+function apurar(){
+ const saldo=num('arrDebit')-num('arrCredit')-num('arrSplit')-num('arrOther');
+ $('arrResult').innerHTML=`<strong>${saldo>=0?'Saldo a recolher':'Saldo credor'}: ${money(Math.abs(saldo))}</strong>`+rows([
+ ['Débitos',money(num('arrDebit'))],['Créditos',money(num('arrCredit'))],['Split já retido',money(num('arrSplit'))],
+ ['Outros recolhimentos',money(num('arrOther'))]])+'<p class="muted">Saldo negativo pode virar compensação ou ressarcimento conforme requisitos e prazos legais.</p>';
+}
+$('arrBtn').onclick=apurar;
+
+function simulateCTe(){
+ const r=taxCalc(num('cteValue'),num('calcCBS'),num('calcIBSUF'),num('calcIBSMun'),0,Math.min(100,num('cteReduction')));
+ $('cteResult').innerHTML=`<strong>Total da prestação: ${money(r.total)}</strong>`+rows([
+ ['Rota',esc($('cteOrigin').value)+' → '+esc($('cteDest').value)],['Regime',esc($('cteRegime').value)],
+ ['Base do frete',money(r.base)],['CBS',money(r.cbs)],['IBS estadual',money(r.uf)],['IBS municipal',money(r.mun)],
+ ['Crédito do tomador informado',money(num('cteCredit'))]])+'<p class="muted">Confira regra específica do transporte, tomador e destino antes de usar comercialmente.</p>';
+}
+$('cteBtn').onclick=simulateCTe;
+
+function simulatePay(){
+ const value=num('payValue'),tax=num('payTax'),already=num('payAlready');
+ const retained=$('payMode').value==='simple'?value*num('payPercent')/100:Math.max(0,tax-already);
+ const net=Math.max(0,value-retained),n=Math.max(1,Math.round(num('payInstallments')));
+ $('payResult').innerHTML=`<strong>Empresa recebe líquido: ${money(net)}</strong>`+rows([
+ ['Meio',esc($('payMethod').value)],['Cliente paga',money(value)],['Segregado ao fisco',money(retained)],
+ ['Por parcela ao fisco',money(retained/n)],['Por parcela líquida à empresa',money(net/n)],
+ ['Diferença CBS/IBS ainda a apurar',money(Math.max(0,tax-already-retained))]])+
+ '<p class="muted">No parcelado, a segregação simulada é proporcional em cada liquidação.</p>';
+}
+$('payBtn').onclick=simulatePay;
+
+function compare(){
+ const current=num('cmpCurrent'),fresh=Math.max(0,num('cmpNew')-num('cmpCredit')),diff=fresh-current;
+ $('cmpResult').innerHTML=`<strong>${diff<=0?'Carga simulada menor em '+money(Math.abs(diff)):'Carga simulada maior em '+money(diff)}</strong>`+rows([
+ ['Base',money(num('cmpBase'))],['Carga atual informada',money(current)],['Nova carga após créditos',money(fresh)],
+ ['Carga atual sobre a base',pct(num('cmpBase')?current/num('cmpBase')*100:0)],
+ ['Nova carga sobre a base',pct(num('cmpBase')?fresh/num('cmpBase')*100:0)]]);
+}
+$('cmpBtn').onclick=compare;
+calculate();simulateNFe();apurar();simulateCTe();simulatePay();compare();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
