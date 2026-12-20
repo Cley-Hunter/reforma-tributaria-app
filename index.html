@@ -8,16 +8,20 @@
 <title>Reforma Tributária — Simulador Didático</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Reforma Tributária">
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--ink:#14231d;--muted:#5d6f67;--brand:#0b6b4f;--brand2:#0b3d2e;--accent:#f2c94c;--line:#dce6e0;--soft:#eaf4ef;--warn:#fff4d6;--bad:#b42318;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-header{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:28px 18px 22px}
+header{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:calc(28px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 22px calc(18px + env(safe-area-inset-left))}
 .wrap{max-width:1180px;margin:auto}.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bfe8d8;font-size:.78rem}
 h1{margin:.25rem 0;font-size:clamp(2rem,6vw,4rem);line-height:1.02}header p{max-width:780px;color:#e5f4ee;font-size:1.05rem}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.badge{border:1px solid #ffffff55;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.85rem;background:#ffffff18}
 nav{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px}
 nav a{display:inline-block;color:var(--brand2);text-decoration:none;font-weight:800;padding:9px 12px;border-radius:999px}nav a:hover{background:var(--soft)}
-main{padding:20px 14px 48px}section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 auto 18px;max-width:1180px;box-shadow:0 8px 28px #1235240d}
+main{padding:20px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 auto 18px;max-width:1180px;box-shadow:0 8px 28px #1235240d}
 h2{margin:0 0 6px;font-size:1.55rem}h3{margin:18px 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.col4{grid-column:span 4}.col6{grid-column:span 6}.col8{grid-column:span 8}.col12{grid-column:span 12}
 label{display:block;font-weight:750;margin:10px 0 5px}input,select,textarea{width:100%;min-width:0;padding:12px;border:1px solid #b9c9c0;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
 button{border:0;border-radius:12px;padding:12px 16px;background:var(--brand);color:#fff;font-weight:850;cursor:pointer}button.secondary{background:var(--soft);color:var(--brand2)}button:active{transform:translateY(1px)}
@@ -53,6 +57,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <div class="step"><b>2033</b><p><span class="seal sim">Simulação</span><br>Sistema completo. O teto de referência de 26,5% não é uma alíquota automática de hoje.</p></div>
 </div>
 <p class="note"><b>Aviso:</b> este app é educacional e não substitui contador, legislação, calculadora oficial da Receita ou emissão fiscal. Confira CST, cClassTrib, NCM/NBS e a regra do seu regime antes de precificar ou emitir documento.</p>
+<p class="muted"><b>Pra usar como app:</b> no iPhone, Compartilhar › Adicionar à Tela de Início; no Android, menu do navegador › Instalar app / Adicionar à tela inicial. Depois abra pelo ícone.</p>
 </section>
 
 <section id="calculadora">
@@ -66,7 +71,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <select id="calcRegime"><option>Regime regular</option><option>Simples Nacional</option><option>MEI / nanoempreendedor</option><option>Regime específico</option></select>
 <label for="calcMode">O valor informado é</label>
 <select id="calcMode"><option value="base">Base sem CBS/IBS/IS</option><option value="gross">Total com tributos embutidos</option></select>
-<label for="calcValue">Valor (R$)</label><input id="calcValue" type="number" min="0" step="0.01" value="1000">
+<label for="calcValue">Valor (R$)</label><input id="calcValue" type="text" inputmode="decimal" class="money" value="1000">
 <label for="calcReduction">Redução legal</label>
 <select id="calcReduction"><option value="0">Sem redução</option><option value="30">30%</option><option value="60">60% — saúde, educação e outros itens</option><option value="100">100% — alíquota zero</option></select>
 </div>
@@ -75,7 +80,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <label for="calcIBSUF">IBS estadual (%)</label><input id="calcIBSUF" type="number" min="0" step="0.0001" value="0.05">
 <label for="calcIBSMun">IBS municipal (%)</label><input id="calcIBSMun" type="number" min="0" step="0.0001" value="0.05">
 <label for="calcIS">Imposto Seletivo (%)</label><input id="calcIS" type="number" min="0" step="0.0001" value="0">
-<label for="calcCredit">Crédito apropriável da compra (R$)</label><input id="calcCredit" type="number" min="0" step="0.01" value="0">
+<label for="calcCredit">Crédito apropriável da compra (R$)</label><input id="calcCredit" type="text" inputmode="decimal" class="money" value="0">
 <p><button id="calcBtn">Calcular</button></p>
 </div>
 <div class="col12 result" id="calcResult" aria-live="polite"></div>
@@ -103,12 +108,12 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <p class="muted">A lógica é débito menos crédito apropriável, menos o que já foi retido no split payment ou recolhido.</p>
 <div class="grid">
 <div class="col6">
-<label>Débitos de CBS/IBS nas vendas (R$)</label><input id="arrDebit" type="number" min="0" step="0.01" value="5000">
-<label>Créditos nas compras (R$)</label><input id="arrCredit" type="number" min="0" step="0.01" value="3200">
+<label>Débitos de CBS/IBS nas vendas (R$)</label><input id="arrDebit" type="text" inputmode="decimal" class="money" value="5000">
+<label>Créditos nas compras (R$)</label><input id="arrCredit" type="text" inputmode="decimal" class="money" value="3200">
 </div>
 <div class="col6">
-<label>Já retido via split payment (R$)</label><input id="arrSplit" type="number" min="0" step="0.01" value="900">
-<label>Outros recolhimentos/compensações (R$)</label><input id="arrOther" type="number" min="0" step="0.01" value="0">
+<label>Já retido via split payment (R$)</label><input id="arrSplit" type="text" inputmode="decimal" class="money" value="900">
+<label>Outros recolhimentos/compensações (R$)</label><input id="arrOther" type="text" inputmode="decimal" class="money" value="0">
 </div>
 <div class="col12"><button id="arrBtn">Apurar saldo</button></div>
 <div class="col12 result" id="arrResult"></div>
@@ -119,14 +124,14 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <h2>Simulador CT-e — frete</h2>
 <div class="grid">
 <div class="col6">
-<label>Valor do frete sem CBS/IBS (R$)</label><input id="cteValue" type="number" min="0" step="0.01" value="2000">
+<label>Valor do frete sem CBS/IBS (R$)</label><input id="cteValue" type="text" inputmode="decimal" class="money" value="2000">
 <label>Origem</label><input id="cteOrigin" value="Campinas/SP">
 <label>Destino</label><input id="cteDest" value="Curitiba/PR">
 </div>
 <div class="col6">
 <label>Regime da transportadora</label><select id="cteRegime"><option>Regime regular</option><option>Simples Nacional</option><option>Transportador autônomo</option></select>
 <label>Redução (%)</label><input id="cteReduction" type="number" min="0" max="100" step="1" value="0">
-<label>Crédito do tomador informado (R$)</label><input id="cteCredit" type="number" min="0" step="0.01" value="0">
+<label>Crédito do tomador informado (R$)</label><input id="cteCredit" type="text" inputmode="decimal" class="money" value="0">
 </div>
 <div class="col12"><button id="cteBtn">Simular CT-e</button></div>
 <div class="col12 result" id="cteResult"></div>
@@ -139,12 +144,12 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <div class="grid">
 <div class="col6">
 <label>Meio de pagamento</label><select id="payMethod"><option>Pix</option><option>Boleto</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option></select>
-<label>Valor pago pelo cliente (R$)</label><input id="payValue" type="number" min="0" step="0.01" value="1105">
-<label>CBS + IBS destacados (R$)</label><input id="payTax" type="number" min="0" step="0.01" value="105">
+<label>Valor pago pelo cliente (R$)</label><input id="payValue" type="text" inputmode="decimal" class="money" value="1105">
+<label>CBS + IBS destacados (R$)</label><input id="payTax" type="text" inputmode="decimal" class="money" value="105">
 </div>
 <div class="col6">
 <label>Procedimento</label><select id="payMode"><option value="standard">Padrão — reter diferença</option><option value="simple">Simplificado — percentual</option></select>
-<label>Já recolhido/compensado (R$)</label><input id="payAlready" type="number" min="0" step="0.01" value="0">
+<label>Já recolhido/compensado (R$)</label><input id="payAlready" type="text" inputmode="decimal" class="money" value="0">
 <label>Percentual simplificado (%)</label><input id="payPercent" type="number" min="0" step="0.01" value="5">
 <label>Parcelas</label><input id="payInstallments" type="number" min="1" max="60" step="1" value="1">
 </div>
@@ -157,10 +162,10 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <h2>Comparador antes × depois</h2>
 <p class="muted">Informe sua carga atual real. O app não promete economia universal: o resultado depende de setor, créditos, preço, destino e regime.</p>
 <div class="grid">
-<div class="col6"><label>Base da operação (R$)</label><input id="cmpBase" type="number" min="0" step="0.01" value="1000">
-<label>Tributos atuais sobre a operação (R$)</label><input id="cmpCurrent" type="number" min="0" step="0.01" value="180"></div>
-<div class="col6"><label>CBS + IBS + IS simulados (R$)</label><input id="cmpNew" type="number" min="0" step="0.01" value="105">
-<label>Créditos novos apropriáveis (R$)</label><input id="cmpCredit" type="number" min="0" step="0.01" value="40"></div>
+<div class="col6"><label>Base da operação (R$)</label><input id="cmpBase" type="text" inputmode="decimal" class="money" value="1000">
+<label>Tributos atuais sobre a operação (R$)</label><input id="cmpCurrent" type="text" inputmode="decimal" class="money" value="180"></div>
+<div class="col6"><label>CBS + IBS + IS simulados (R$)</label><input id="cmpNew" type="text" inputmode="decimal" class="money" value="105">
+<label>Créditos novos apropriáveis (R$)</label><input id="cmpCredit" type="text" inputmode="decimal" class="money" value="40"></div>
 <div class="col12"><button id="cmpBtn">Comparar</button></div>
 <div class="col12 result" id="cmpResult"></div>
 </div>
@@ -198,7 +203,8 @@ footer{max-width:1180px;margin:auto;padding:0 18px 36px;color:var(--muted)}a{col
 <footer>Projeto educacional de código aberto. Regras e alíquotas podem mudar por lei, resolução ou nota técnica.</footer>
 <script>
 const $=id=>document.getElementById(id);
-const num=id=>Math.max(0,parseFloat(String($(id).value).replace(',','.'))||0);
+const parseBR=v=>{v=String(v).replace(/[^0-9,.-]/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)||0};
+const num=id=>Math.max(0,parseBR($(id).value));
 const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -221,7 +227,7 @@ function calculate(){
  ['Imposto Seletivo',money(r.is)],['Crédito informado',money(credit)],
  [balance>=0?'Saldo CBS/IBS após crédito':'Saldo credor CBS/IBS',money(Math.abs(balance))],
  ['Regime selecionado',esc($('calcRegime').value)]])+
- `<p class="muted">Memória: base × alíquota-padrão × (1 − redução). IS calculado separadamente. ${$('calcScenario').value==='2026'?'Em 2026, trate como destaque de ano-teste/compensação conforme a regra aplicável.':''}</p>`;
+ `<p class="muted">Memória: base × alíquota-padrão × (1 − redução). IS calculado separadamente. ${$('calcScenario').value==='2026'?'Em 2026, trate como destaque de ano-teste/compensação conforme a regra aplicável.':''}${$('calcScenario').value==='2033'?' Em 2033 a divisão CBS/IBS estadual/municipal é apenas uma simulação editável somando o teto de referência de 26,5%, não uma distribuição oficial.':''}${$('calcRegime').value!=='Regime regular'?' Atenção: o regime selecionado tem tratamento próprio; este resultado é só a referência do regime regular, não o cálculo do '+esc($('calcRegime').value)+'.':''}</p>`;
 }
 $('calcBtn').onclick=calculate;
 ['calcValue','calcCBS','calcIBSUF','calcIBSMun','calcIS','calcCredit','calcReduction','calcMode','calcRegime'].forEach(id=>$(id).addEventListener('input',calculate));
@@ -241,7 +247,7 @@ $('addItem').onclick=()=>addItem('Novo item','0000.00.00',1,100,0);
 function simulateNFe(){
  let base=0,cbs=0,ibs=0,xmlItems='';
  document.querySelectorAll('#nfeItems tr').forEach((tr,i)=>{
-  const q=parseFloat(tr.querySelector('.i-qty').value)||0,u=parseFloat(tr.querySelector('.i-unit').value)||0,red=Math.min(100,parseFloat(tr.querySelector('.i-red').value)||0);
+  const q=parseFloat(tr.querySelector('.i-qty').value)||0,u=parseBR(tr.querySelector('.i-unit').value),red=Math.min(100,parseFloat(tr.querySelector('.i-red').value)||0);
   const b=q*u,r=taxCalc(b,num('calcCBS'),num('calcIBSUF'),num('calcIBSMun'),0,red);base+=b;cbs+=r.cbs;ibs+=r.ibs;
   xmlItems+=`  <det nItem="${i+1}">\n    <prod><xProd>${esc(tr.querySelector('.i-desc').value)}</xProd><NCM>${esc(tr.querySelector('.i-ncm').value)}</NCM><vProd>${b.toFixed(2)}</vProd></prod>\n    <imposto><IBSCBS><CST>${esc(tr.querySelector('.i-cst').value)}</CST><cClassTrib>${esc(tr.querySelector('.i-class').value)}</cClassTrib><vBC>${b.toFixed(2)}</vBC><vCBS>${r.cbs.toFixed(2)}</vCBS><vIBS>${r.ibs.toFixed(2)}</vIBS></IBSCBS></imposto>\n  </det>\n`;
  });
@@ -288,6 +294,7 @@ function compare(){
  ['Nova carga sobre a base',pct(num('cmpBase')?fresh/num('cmpBase')*100:0)]]);
 }
 $('cmpBtn').onclick=compare;
+document.querySelectorAll('input.money').forEach(el=>{const fmt=()=>{el.value=money(parseBR(el.value))};fmt();el.addEventListener('focus',()=>el.select());el.addEventListener('blur',fmt)});
 calculate();simulateNFe();apurar();simulateCTe();simulatePay();compare();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
